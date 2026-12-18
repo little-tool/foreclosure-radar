@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法拍雷達</title>
+<meta name="claude:search" content="法拍雷達是一個每日更新的台灣法拍屋篩選網頁，整理台灣金服公開拍賣公告。使用者可依縣市、底價、點交與否、持分和風險標記篩選物件，每件附上周邊實價對照、風險原文證據與公告連結。版面像財經快報，白底深墨字與深青色重點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mute:light-dark(#5b6168,#9aa6ab);--rule:light-dark(#e3e6e8,#22302f);--teal:light-dark(#0b5d63,#4fb3b9);--tealbg:light-dark(#e7f1f1,#122a2c);--red:light-dark(#a3261c,#ff8a7f);--redbg:light-dark(#fbeceb,#2b1716);--amber:light-dark(#8a4b00,#f0b35a);--amberbg:light-dark(#fff3e0,#2a2112);--card:light-dark(#ffffff,#121c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;letter-spacing:.02em}
+.brand span{color:var(--teal)}
+.upd{color:var(--mute);font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">法拍<span>雷達</span></div>
+  <div class="upd" id="upd">資料更新：2026 年 12 月 18 日 · 台灣金服公開拍賣公告</div>
+</div></header>
+
+<style>
+.hero{padding:36px 0 20px}
+.hero h1{font-size:clamp(30px,5vw,48px);max-width:18em}
+.hero p{color:var(--mute);max-width:40em;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.stat{padding:14px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.hi b{color:var(--teal)}.stat.warn b{color:var(--red)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}}
+</style>
+<section class="hero"><div class="wrap">
+  <h1 id="headline">今天 202 件法拍物件，先幫你把地雷標出來</h1>
+  <p>每天自動讀完法院委託台灣金服拍賣的每一份公告：點交與否、有沒有人住、持分、增建、漏水凶宅，一件件標好，再對照周邊實價登錄。你只要看篩完的那幾件。</p>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="s-all">—</b><span>件拍賣中的物件</span></div>
+    <div class="stat hi"><b id="s-deliv">—</b><span>件法院會點交</span></div>
+    <div class="stat hi"><b id="s-cheap">—</b><span>件底價低於周邊行情</span></div>
+    <div class="stat warn"><b id="s-haz">—</b><span>件公告提到凶宅、漏水等</span></div>
+  </div>
+
+<style>
+.trial{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:16px 18px;margin:22px 0 4px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trial b{font-size:18px}
+.trial p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.trial a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:9px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+</style>
+<div class="trial">
+  <div><b>看中一件，要不要投？先看一份「投標前體檢報告」</b>
+  <p>同類型行情比對、風險逐條附公告原文、投標總成本與出價上限試算。上線前開放免費試看樣品。</p></div>
+  <a href="report-sample.html">免費試看樣品報告 →</a>
+</div>
+</div></section>
+
+<style>
+.filters{background:var(--tealbg);border-block:1px solid var(--rule)}
+@media(min-width:900px){.filters{position:sticky;top:0;z-index:5}}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
+.filters label{display:flex;align-items:center;gap:6px;font-size:15px;min-height:44px;cursor:pointer}
+.filters select{min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.grp{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+</style>
+<nav class="filters" aria-label="篩選條件"><div class="wrap">
+  <div class="grp">
+    <select id="f-county" aria-label="縣市"><option value="">全部縣市</option></select>
+    <select id="f-max" aria-label="底價上限">
+      <option value="">底價不限</option><option value="5000000">500 萬以下</option><option value="10000000">1,000 萬以下</option><option value="20000000">2,000 萬以下</option><option value="30000000">3,000 萬以下</option>
+    </select>
+    <select id="f-sort" aria-label="排序">
+      <option value="ratio">低於行情優先</option><option value="price">底價低到高</option><option value="bid">投標日近到遠</option><option value="round">拍次多優先</option>
+    </select>
+  </div>
+  <div class="grp">
+    <label><input type="checkbox" id="f-bld" checked>只看有建物</label>
+    <label><input type="checkbox" id="f-deliv">只看點交</label>
+    <label><input type="checkbox" id="f-share" checked>排除持分</label>
+    <label><input type="checkbox" id="f-haz">排除凶宅漏水</label>
+    <label><input type="checkbox" id="f-cheap">只看低於行情</label>
+    <label><input type="checkbox" id="f-mrt">步行 15 分內有車站</label>
+  </div>
+</div></nav>
+
+<style>
+.results{padding:20px 0 40px}
+.count{font-size:15px;color:var(--mute);margin-bottom:12px}
+.count b{color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.rpt{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;border:1.5px solid var(--teal);color:var(--teal);font-weight:700;text-decoration:none;font-size:15px}.rpt:hover{background:var(--tealbg)}.rptn{font-size:12.5px;color:var(--mute);text-align:center;margin-top:-4px}.rptn a{color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.addr{font-weight:700;font-size:17px;line-height:1.4}
+.row1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.price{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900}
+.rnd{font-size:14px;color:var(--mute)}
+.badge{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.b-ok{background:var(--tealbg);color:var(--teal)}.b-no{background:var(--redbg);color:var(--red)}.b-mid{background:var(--amberbg);color:var(--amber)}
+.ratio{font-size:15px}
+.ratio strong{color:var(--teal)}
+.pn{font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--rule)}
+.t3{background:var(--redbg);color:var(--red)}.t2{background:var(--amberbg);color:var(--amber)}
+details{font-size:14px;border-top:1px solid var(--rule);padding-top:8px;margin-top:auto}
+summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display:flex;align-items:center}
+.ev{margin:8px 0 0;padding-left:10px;border-left:3px solid var(--rule);color:var(--mute)}
+.ev b{color:var(--ink);font-weight:500}
+.meta{font-size:13px;color:var(--mute);margin-top:8px}
+.life{font-size:14px;background:var(--tealbg);border-radius:8px;padding:8px 10px}
+.life .st{font-weight:700;color:var(--teal)}
+.life .cnt{color:var(--mute);margin-top:2px}
+.life .nz{color:var(--red);margin-top:2px}
+.life .pr{font-size:12px;color:var(--mute)}
+.near{display:flex;flex-wrap:wrap;gap:6px}
+.near a{font-size:13px;text-decoration:none;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;color:var(--ink);min-height:32px;display:inline-flex;align-items:center}
+.near a.map{border-color:var(--teal);color:var(--teal);font-weight:700}
+.near a:hover{border-color:var(--teal)}
+.more{display:block;margin:20px auto 0;min-height:44px;padding:0 24px;border-radius:8px;border:1px solid var(--teal);background:none;color:var(--teal);cursor:pointer}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+</style>
+<main class="results"><div class="wrap">
+  <div class="count" id="count">載入中…</div>
+  <div class="list" id="list"></div>
+  <button class="more" id="more" hidden>顯示更多</button>
+</div></main>
+
+<style>
+.join{background:var(--teal);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding-block:40px;align-items:center}
+.join h2{font-size:clamp(26px,4vw,38px)}
+.join p{opacity:.9;margin:10px 0 0}
+.join ul{margin:14px 0 0;padding-left:1.2em;opacity:.95}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:#fff;color:#0b5d63;font-weight:700;font-size:18px;text-decoration:none}
+.cta[aria-disabled=true]{opacity:.75;pointer-events:none}
+.join small{display:block;margin-top:10px;opacity:.85}
+@media(max-width:760px){.join .wrap{grid-template-columns:1fr}}
+</style>
+<section class="join" id="join"><div class="wrap">
+  <div>
+    <h2>看中一件，投標前先拿一份體檢報告</h2>
+    <ul>
+      <li>只比同類型的成交：同一條街、同樣是公寓或大樓，不混在一起算</li>
+      <li>每條風險附公告原文：點交、占用、租約、壁癌漏水，一條條列給你核對</li>
+      <li>投標總成本與出價上限試算：保證金、尾款期限、修繕、稅費一次算清楚</li>
+    </ul>
+  </div>
+  <div>
+    <a class="cta" id="cta" href="#join" aria-disabled="true">試用登記即將開放</a>
+    <small>上線後預計每份 NT$299。現在登記不收費，上線時通知你。</small>
+  </div>
+</div></section>
+
+<style>
+.foot{padding:28px 0 48px;font-size:13px;color:var(--mute);line-height:1.7}
+.foot .wrap{max-width:860px;margin:0}
+</style>
+<footer class="foot"><div class="wrap" style="margin:0 auto">
+  <p><b>資料來源</b>：台灣金融資產服務股份有限公司公開之法拍公告、內政部不動產成交案件實際資訊（實價登錄）開放資料。周邊行情為同路段或同行政區近一年房地成交單價中位數，已排除親友、特殊關係與車位。生活機能依 OpenStreetMap 設施資料計算（© OpenStreetMap 貢獻者，ODbL 授權），位置以地址所在巷弄或路段估算，步行時間為直線距離推估。</p>
+  <p><b>免責聲明</b>：本服務整理公開拍賣公告及實價登錄開放資料，僅供篩選參考，不構成不動產估價、法律或投資建議。周邊行情未考慮屋齡、樓層、屋況與持分，與標的實際價值可能有重大差異；風險標記由程式依公告文字自動判讀，可能遺漏或誤判。一切以法院及台灣金服公告原文為準，投標前請自行調閱謄本、查封筆錄並實地查看。公告中的個人姓名已遮蔽。</p>
+</div></footer>
+
+<script>
+{
+  const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdcIMiFjE8M4r-0kP6IlToCphvgLSzuSpxTj5owFk08jh6QxA/viewform";   // 填入 Google 表單或 LINE 官方帳號加好友連結後，登記按鈕就會啟用
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const wan = n => n == null ? "—" : (n / 1e4).toLocaleString("zh-TW", {maximumFractionDigits: 1}) + " 萬";
+  const HAZ = "hazard";
+  let lots = [], shown = 24, view = [];
+
+  if (SIGNUP_URL.startsWith("https://")) {
+    const c = $("cta"); c.href = SIGNUP_URL; c.removeAttribute("aria-disabled"); c.textContent = "登記上線通知（免費）"; c.target = "_blank"; c.rel = "noopener";
+  }
+
+  // Google Maps search links: the map itself, and what is around the address.
+  const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const NEAR = [["捷運站", "捷運站"], ["超商", "便利商店"], ["學校", "國小"], ["醫院", "醫院"], ["公園", "公園"], ["市場", "傳統市場"]];
+  const near = x => {
+    if (!x.addr) return "";
+    const a = x.addr.replace(/(\d+樓|[一二三四五六七八九十]+樓|地下\S*樓).*$/, "");   // drop the floor for a cleaner search
+    return `<div class="near"><a class="map" href="${esc(gmap(a))}" target="_blank" rel="noopener">地圖</a>` +
+      NEAR.map(([label, q]) => `<a href="${esc(gmap(a + " 附近 " + q))}" target="_blank" rel="noopener">附近${label}</a>`).join("") + `</div>`;
+  };
+
+  const CNT = [["convenience", "超商"], ["market", "市場超市"], ["school", "學校"], ["clinic", "診所藥局"], ["park", "公園"]];
+  const life = g => {
+    if (!g) return "";
+    const st = g.station
+      ? `<span class="st">${esc(g.station)}站 步行約 ${g.walk_min} 分</span>`
+      : `<span class="st">2 公里內沒有捷運或火車站</span>`;
+    const cnt = CNT.map(([k, l]) => `${l} ${g.counts[k] ?? 0}`).join(" · ");
+    const nz = g.nuisances.map(n => `${n.m} 公尺內有${esc(n.label)}${n.name ? "（" + esc(n.name) + "）" : ""}`).join("；");
+    return `<div class="life">${st}<div class="cnt">附近 ${cnt}</div>` +
+      (nz ? `<div class="nz">注意：${nz}</div>` : "") +
+      `<div class="pr">位置以${esc(g.precision)}${g.precision === "路段" ? "中心" : ""}估算${g.precision === "路段" ? "，距離可能有落差" : ""} · 設施資料來自 OpenStreetMap，可能有缺漏</div></div>`;
+  };
+
+  const badge = d => {
+    const cls = d === "點交" ? "b-ok" : d === "不點交" ? "b-no" : "b-mid";
+    return `<span class="badge ${cls}">${esc(d)}</span>`;
+  };
+
+  const card = x => {
+    const tags = x.tags.filter(t => t.c !== "not_delivered").sort((a, b) => b.v - a.v);
+    const ratio = x.ratio != null
+      ? `<div class="ratio">底價約為周邊行情 <strong>${Math.round(x.ratio * 100)}%</strong></div>` : "";
+    const ev = x.tags.length
+      ? x.tags.map(t => `<p class="ev"><b>${esc(t.l)}</b>：${esc(t.e)}</p>`).join("")
+      : `<p class="ev">公告中未發現常見風險字眼，仍請以原文為準。</p>`;
+    const link = x.url && x.url.startsWith("https://") ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">公告原文</a>` : "";
+    return `<article class="card">
+      <div class="addr">${esc(x.addr)}</div>
+      <div class="row1"><span class="price">${wan(x.price)}</span><span class="rnd">${esc(x.round)}</span>${badge(x.deliv)}</div>
+      ${ratio}
+      ${x.pnote ? `<div class="pn">${esc(x.pnote.replace(/｜約為行情 \d+%/, ""))}</div>` : ""}
+      ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag t${t.v}">${esc(t.l)}</span>`).join("")}</div>` : ""}
+      ${life(x.geo)}
+      ${near(x)}
+      ${x.bld && SIGNUP_URL ? `<a class="rpt" href="${esc(SIGNUP_URL + "?usp=pp_url&entry.628543095=" + encodeURIComponent(x.case + (x.lot ? " 標別" + x.lot : "")))}" target="_blank" rel="noopener">預約這件的投標前體檢報告</a><span class="rptn">尚未上線，先登記，上線時通知你 · <a href="report-sample.html">看樣品</a></span>` : ""}
+      <details><summary>看風險證據與公告</summary>${ev}
+        <div class="meta">投標日 ${esc(x.bid || "—")} · 保證金 ${wan(x.dep)} · ${esc(x.case)}${x.lot ? " 標別" + esc(x.lot) : ""}${link}</div>
+      </details>
+    </article>`;
+  };
+
+  const apply = () => {
+    const county = $("f-county").value, max = +$("f-max").value || Infinity, sort = $("f-sort").value;
+    view = lots.filter(x =>
+      (!county || x.county === county) &&
+      (x.price || 0) <= max &&
+      (!$("f-bld").checked || x.bld) &&
+      (!$("f-deliv").checked || x.deliv === "點交") &&
+      (!$("f-share").checked || !x.tags.some(t => t.c === "share")) &&
+      (!$("f-haz").checked || !x.tags.some(t => t.c === HAZ)) &&
+      (!$("f-cheap").checked || (x.ratio != null && x.ratio < 1)) &&
+      (!$("f-mrt").checked || (x.geo && x.geo.walk_min != null && x.geo.walk_min <= 15))
+    );
+    const key = {
+      ratio: x => [x.ratio ?? 9, x.price || 0],
+      price: x => [x.price || 0, 0],
+      bid: x => [x.bid || "9", x.price || 0],
+      round: x => [-(x.rn || 0), x.price || 0],
+    }[sort];
+    view.sort((a, b) => { const A = key(a), B = key(b); return A[0] < B[0] ? -1 : A[0] > B[0] ? 1 : A[1] - B[1]; });
+    shown = 24; render();
+  };
+
+  const render = () => {
+    $("count").innerHTML = `符合條件 <b>${view.length}</b> 件，共 ${lots.length} 件`;
+    $("list").innerHTML = view.length ? view.slice(0, shown).map(card).join("")
+      : `<div class="empty">沒有符合的物件，試著放寬條件。</div>`;
+    $("more").hidden = view.length <= shown;
+  };
+
+  const stats = () => {
+    $("s-all").textContent = lots.length;
+    $("s-deliv").textContent = lots.filter(x => x.deliv === "點交").length;
+    $("s-cheap").textContent = lots.filter(x => x.ratio != null && x.ratio < 1).length;
+    $("s-haz").textContent = lots.filter(x => x.tags.some(t => t.c === HAZ)).length;
+    $("headline").textContent = `今天 ${lots.length} 件法拍物件，先幫你把地雷標出來`;
+    const counties = [...new Set(lots.map(x => x.county).filter(Boolean))].sort((a, b) =>
+      lots.filter(x => x.county === b).length - lots.filter(x => x.county === a).length);
+    $("f-county").insertAdjacentHTML("beforeend", counties.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(""));
+  };
+
+  ["f-county", "f-max", "f-sort", "f-bld", "f-deliv", "f-share", "f-haz", "f-cheap", "f-mrt"].forEach(id => $(id).addEventListener("change", apply));
+  $("more").addEventListener("click", () => { shown += 24; render(); });
+
+  addEventListener("claude:export", e => e.detail.setRows("#list", view.map(x => ({
+    地址: x.addr, 地圖: gmap(x.addr), 底價: wan(x.price), 拍次: x.round, 點交: x.deliv, 周邊行情: x.pnote || "",
+    風險: x.tags.map(t => t.l).join("、"), 最近車站: x.geo && x.geo.station ? `${x.geo.station} 步行${x.geo.walk_min}分` : "", 投標日: x.bid || "", 案號: x.case + (x.lot ? " " + x.lot : ""), 公告: x.url || ""
+  }))));
+
+  fetch("data/meta.json").then(r => r.json()).then(m => {
+    const [y, mo, d] = m.updated.split("-").map(Number);
+    $("upd").textContent = `資料更新：${y} 年 ${mo} 月 ${d} 日 · 台灣金服公開拍賣公告`;
+  }).catch(() => {});
+  fetch("data/lots.json").then(r => r.json()).then(d => { lots = d; stats(); apply(); })
+    .catch(() => { $("count").textContent = "資料載入失敗，請重新整理。"; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
