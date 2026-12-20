@@ -177,6 +177,8 @@ summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display
 
 <script>
 {
+const SRC = (() => { let v = ""; try { v = new URLSearchParams(location.search).get("src") || localStorage.getItem("fr_src") || ""; v = v.replace(/[^\w-]/g, "").slice(0, 20); if (v) localStorage.setItem("fr_src", v); } catch (e) {} return v; })();
+  const tagSrc = s => SRC ? s + "｜來源 " + SRC : s;
   const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdcIMiFjE8M4r-0kP6IlToCphvgLSzuSpxTj5owFk08jh6QxA/viewform";   // 填入 Google 表單或 LINE 官方帳號加好友連結後，登記按鈕就會啟用
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -185,7 +187,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display
   let lots = [], shown = 24, view = [];
 
   if (SIGNUP_URL.startsWith("https://")) {
-    const c = $("cta"); c.href = SIGNUP_URL; c.removeAttribute("aria-disabled"); c.textContent = "登記上線通知（免費）"; c.target = "_blank"; c.rel = "noopener";
+    const c = $("cta"); c.href = SIGNUP_URL + "?usp=pp_url&entry.628543095=" + encodeURIComponent(tagSrc("首頁登記")); c.removeAttribute("aria-disabled"); c.textContent = "登記上線通知（免費）"; c.target = "_blank"; c.rel = "noopener";
   }
 
   // Google Maps search links: the map itself, and what is around the address.
@@ -232,7 +234,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display
       ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag t${t.v}">${esc(t.l)}</span>`).join("")}</div>` : ""}
       ${life(x.geo)}
       ${near(x)}
-      ${x.bld && SIGNUP_URL ? `<a class="rpt" href="${esc(SIGNUP_URL + "?usp=pp_url&entry.628543095=" + encodeURIComponent(x.case + (x.lot ? " 標別" + x.lot : "")))}" target="_blank" rel="noopener">預約這件的投標前體檢報告</a><span class="rptn">尚未上線，先登記，上線時通知你 · <a href="report-sample.html">看樣品</a></span>` : ""}
+      ${x.bld && SIGNUP_URL ? `<a class="rpt" href="${esc(SIGNUP_URL + "?usp=pp_url&entry.628543095=" + encodeURIComponent(tagSrc(x.case + (x.lot ? " 標別" + x.lot : ""))))}" target="_blank" rel="noopener">預約這件的投標前體檢報告</a><span class="rptn">尚未上線，先登記，上線時通知你 · <a href="report-sample.html">看樣品</a></span>` : ""}
       <details><summary>看風險證據與公告</summary>${ev}
         <div class="meta">投標日 ${esc(x.bid || "—")} · 保證金 ${wan(x.dep)} · ${esc(x.case)}${x.lot ? " 標別" + esc(x.lot) : ""}${link}</div>
       </details>
