@@ -249,8 +249,10 @@ footer p{margin:6px 0}
 </div>
 
 <script>
+const SRC = (() => { let v = ""; try { v = new URLSearchParams(location.search).get("src") || localStorage.getItem("fr_src") || ""; v = v.replace(/[^\w-]/g, "").slice(0, 20); if (v) localStorage.setItem("fr_src", v); } catch (e) {} return v; })();
+const tagSrc = s => SRC ? s + "｜來源 " + SRC : s;
 const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdcIMiFjE8M4r-0kP6IlToCphvgLSzuSpxTj5owFk08jh6QxA/viewform";   // 填入 Google 表單連結後，登記按鈕就會啟用
-if (SIGNUP_URL.startsWith("https://")) { const c=document.getElementById("cta"); c.href=SIGNUP_URL+"?usp=pp_url&entry.628543095="+encodeURIComponent("樣品報告 115板金職九字第238號"); c.removeAttribute("aria-disabled"); c.style.opacity=1; c.textContent="登記上線通知（免費）"; c.target="_blank"; c.rel="noopener"; }
+if (SIGNUP_URL.startsWith("https://")) { const c=document.getElementById("cta"); c.href=SIGNUP_URL+"?usp=pp_url&entry.628543095="+encodeURIComponent(tagSrc("樣品報告 115板金職九字第238號")); c.removeAttribute("aria-disabled"); c.style.opacity=1; c.textContent="登記上線通知（免費）"; c.target="_blank"; c.rel="noopener"; }
 const comps=[["124巷20號4樓・頂樓","2026/06",32.7,"low"],["124巷22號4樓・頂樓","2026/06",32.0,"low"],["100巷1號5樓・頂樓","2026/06",40.4,"low"],["100巷18號4樓","2026/05",54.5,""],["128巷23號3樓・轉售","2026/05",52.9,""],["124巷18號3樓","2026/04",38.7,"low"],["124巷31號2樓","2026/03",54.1,""],["128巷21號4樓・頂樓","2026/03",52.1,""],["100巷20號4樓","2026/02",52.3,""],["62巷20號2樓","2026/01",52.9,""],["110巷63號2樓","2026/01",50.0,""],["128巷23號3樓・買進","2025/12",36.0,"low"],["128巷54號2樓","2025/12",53.4,""],["128巷21號2樓","2025/11",53.9,""],["68巷23號3樓・同面積","2025/08",49.4,"twin"],["124巷31號2樓・舊成交","2021/11",31.9,"low"]];
 const max=56,ch=document.getElementById('chart');
 let h='<div class="row me"><span class="lbl">本件底價<br><small>2026/12 公告</small></span><div><div class="bar" style="width:'+(28.5/max*100)+'%"></div></div><span class="num">28.5 萬</span></div>';
